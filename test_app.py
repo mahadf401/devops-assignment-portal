@@ -1,11 +1,12 @@
 import pytest
-from app import app, submissions
+from app import app, load_submissions
 
 @pytest.fixture
-def client():
+def client(tmp_path, monkeypatch):
+    # Point DATA_DIR to a temporary folder so tests never touch real portal data
+    monkeypatch.setenv("DATA_DIR", str(tmp_path))
     app.config['TESTING'] = True
     with app.test_client() as client:
-        submissions.clear()
         yield client
 
 def test_valid_submission(client):
@@ -20,7 +21,7 @@ def test_valid_submission(client):
     assert response.status_code == 200
     data = response.get_json()
     assert data["status"] == "success"
-    assert len(submissions) == 1
+    assert len(load_submissions()) == 1
 
 def test_missing_reg_num(client):
     """Test Case 2: Missing registration number"""
@@ -35,7 +36,7 @@ def test_missing_reg_num(client):
     data = response.get_json()
     assert data["status"] == "error"
     assert "Missing required fields" in data["message"]
-    assert len(submissions) == 0
+    assert len(load_submissions()) == 0
 
 def test_invalid_url(client):
     """Test Case 3: Invalid submission URL"""
@@ -50,4 +51,4 @@ def test_invalid_url(client):
     data = response.get_json()
     assert data["status"] == "error"
     assert "Invalid submission URL" in data["message"]
-    assert len(submissions) == 0
+    assert len(load_submissions()) == 0
