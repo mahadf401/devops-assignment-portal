@@ -52,3 +52,5 @@ def test_invalid_url(client):
     assert data["status"] == "error"
     assert "Invalid submission URL" in data["message"]
     assert len(load_submissions()) == 0
+def test_intentional_ci_failure():
+    assert False, "Intentional failure for Task 5 CI/CD gate test"
