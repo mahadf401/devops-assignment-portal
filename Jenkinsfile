@@ -3,6 +3,7 @@ pipeline {
 
     environment {
         DOCKER_EXE      = 'C:\\Users\\Mahad\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
+        COMPOSE_EXE     = 'C:\\Users\\Mahad\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker-compose.exe'
         IMAGE_REPO      = 'mahadf401/devops-assignment-portal'
         COMPOSE_PROJECT = 'devops-assignment-portal'
     }
@@ -66,7 +67,7 @@ pipeline {
             steps {
                 bat """
                     set "PORTAL_IMAGE=%IMAGE_TAG%"
-                    "%DOCKER_EXE%" compose -p "%COMPOSE_PROJECT%" up -d --no-build portal
+                    "%COMPOSE_EXE%" -p "%COMPOSE_PROJECT%" up -d --no-build portal
                 """
             }
         }
@@ -76,7 +77,7 @@ pipeline {
                 bat '''
                     powershell -NoProfile -Command "$ok=$false; for($i=1; $i -le 12; $i++){ try { $r=Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:5000/health' -TimeoutSec 5; if($r.StatusCode -eq 200){ Write-Host ('HEALTH CHECK PASSED: ' + $r.Content); $ok=$true; break } } catch { Write-Host ('Attempt ' + $i + ' waiting for portal...') }; Start-Sleep -Seconds 3 }; if(-not $ok){ exit 1 }"
                     if errorlevel 1 exit /b 1
-                    "%DOCKER_EXE%" compose -p "%COMPOSE_PROJECT%" ps
+                    "%COMPOSE_EXE%" -p "%COMPOSE_PROJECT%" ps
                 '''
             }
         }
