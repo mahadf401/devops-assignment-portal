@@ -35,7 +35,7 @@ HTML_TEMPLATE = """
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Assignment Submission Portal</title>
+    <title>Assignment Submission Portalll</title>
     <style>
         body { font-family: Arial, sans-serif; margin: 40px; background: #f4f6f9; }
         .container { max-width: 650px; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
